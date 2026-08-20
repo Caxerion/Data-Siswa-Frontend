@@ -12,6 +12,7 @@ function SiswaPage() {
     alamat_siswa: "",
     tgl_siswa: "",
     jurusan_siswa: "",
+    no_telp: "",
   });
   const [editingKode, setEditingKode] = useState(null);
   const [message, setMessage] = useState("");
@@ -43,7 +44,7 @@ function SiswaPage() {
         await axios.post(SISWA_API, form);
         setMessage("Data berhasil ditambahkan");
       }
-      setForm({ nama_siswa: "", alamat_siswa: "", tgl_siswa: "", jurusan_siswa: "" });
+      setForm({ nama_siswa: "", alamat_siswa: "", tgl_siswa: "", jurusan_siswa: "", no_telp: "" });
       fetchSiswa();
     } catch (err) {
       setMessage(err.response?.data?.message || "Terjadi kesalahan");
@@ -57,6 +58,7 @@ function SiswaPage() {
       alamat_siswa: s.alamat_siswa,
       tgl_siswa: s.tgl_siswa,
       jurusan_siswa: s.jurusan_siswa,
+      no_telp: s.no_telp || "",
     });
   };
 
@@ -68,7 +70,7 @@ function SiswaPage() {
 
   const cancelEdit = () => {
     setEditingKode(null);
-    setForm({ nama_siswa: "", alamat_siswa: "", tgl_siswa: "", jurusan_siswa: "" });
+    setForm({ nama_siswa: "", alamat_siswa: "", tgl_siswa: "", jurusan_siswa: "", no_telp: "" });
   };
 
   return (
@@ -153,6 +155,21 @@ function SiswaPage() {
               ))}
             </select>
           </div>
+
+          <div className="md:col-span-2">
+            <label className="block text-sm font-medium text-slate-700 mb-1">
+              No. Telepon
+            </label>
+            <input
+              type="tel"
+              className="w-full border border-slate-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+              value={form.no_telp}
+              onChange={(e) =>
+                setForm({ ...form, no_telp: e.target.value })
+              }
+              required
+            />
+          </div>
         </div>
 
         <div className="mt-4 flex gap-2">
@@ -184,13 +201,14 @@ function SiswaPage() {
               <th className="px-4 py-3">Alamat</th>
               <th className="px-4 py-3">Tgl Lahir</th>
               <th className="px-4 py-3">Jurusan</th>
+              <th className="px-4 py-3">No. Telp</th>
               <th className="px-4 py-3">Aksi</th>
             </tr>
           </thead>
           <tbody>
             {siswaList.length === 0 ? (
               <tr>
-                <td colSpan="6" className="px-4 py-6 text-center text-slate-500">
+                <td colSpan="7" className="px-4 py-6 text-center text-slate-500">
                   Belum ada data siswa
                 </td>
               </tr>
@@ -202,6 +220,7 @@ function SiswaPage() {
                   <td className="px-4 py-3">{s.alamat_siswa}</td>
                   <td className="px-4 py-3">{s.tgl_siswa}</td>
                   <td className="px-4 py-3">{s.jurusan_siswa}</td>
+                  <td className="px-4 py-3">{s.no_telp}</td>
                   <td className="px-4 py-3">
                     <button
                       onClick={() => handleEdit(s)}
